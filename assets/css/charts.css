@@ -1,0 +1,72 @@
+/* =====================
+   CHARTS GLOBAL
+===================== */
+.chart-container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.chart-title {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1e3a8a;
+  margin-bottom: 1.5rem;
+}
+
+/* =====================
+   CHART CANVAS
+===================== */
+canvas {
+  width: 100% !important;
+  height: auto !important;
+}
+
+/* =====================
+   TOOLTIP & LEGEND
+===================== */
+.chartjs-tooltip {
+  background: rgba(30,58,138,0.9);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.chart-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.chart-legend span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.chart-legend .box {
+  width: 15px;
+  height: 15px;
+  border-radius: 3px;
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media (max-width: 768px) {
+  .chart-container {
+    padding: 1rem;
+  }
+
+  .chart-title {
+    font-size: 1.2rem;
+  }
+}

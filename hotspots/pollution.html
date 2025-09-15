@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Metroscape — Pollution Management</title>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/charts.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="logo"><a href="index.html">Metroscape</a></h1>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="pollution.html" class="active">Pollution</a>
+        <a href="disaster.html">Disaster</a>
+        <a href="housing.html">Housing</a>
+        <a href="waste.html">Waste</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Pollution Management</h2>
+    <p>Visualize air quality and run "what-if" simulations.</p>
+
+    <section class="split">
+      <div id="pollution-map" style="height:480px;"></div>
+
+      <aside class="panel">
+        <h3>Simulation Builder</h3>
+        <form id="pollution-sim-form">
+          <label>Reduce vehicle traffic (%)<input type="number" id="reduce-traffic" min="0" max="100" value="10"></label>
+          <label>Increase green cover (%)<input type="number" id="increase-green" min="0" max="100" value="5"></label>
+          <button type="button" id="run-pollution-sim">Run Simulation</button>
+        </form>
+
+        <h3>Key Metrics</h3>
+        <div class="metric">PM2.5: <span id="metric-pm25">—</span></div>
+        <div class="metric">AQI: <span id="metric-aqi">—</span></div>
+        <canvas id="pollution-trend-chart" height="240"></canvas>
+      </aside>
+    </section>
+
+    <section>
+      <h3>Recommendations</h3>
+      <ul id="pollution-recs">
+        <!-- JS fills suggestions based on simulation -->
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>Metroscape — Pollution Management</small>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/pollution.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.Metroscape && Metroscape.initPollution) Metroscape.initPollution();
+    });
+  </script>
+</body>
+</html>

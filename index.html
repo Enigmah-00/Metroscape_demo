@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Metroscape — Home</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/charts.css">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+  <!-- Icons (optional) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="logo"><a href="index.html">Metroscape</a></h1>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="pollution.html">Pollution</a>
+        <a href="disaster.html">Disaster</a>
+        <a href="housing.html">Housing</a>
+        <a href="waste.html">Waste</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="hero">
+      <h2>Simulation-driven planning for healthy cities</h2>
+      <p>Interactive map, hotspots, simulations & scenario builder — powered by NASA open data.</p>
+    </section>
+
+    <section id="map-section">
+      <div id="map" style="height:600px;"></div>
+      <!-- Controls & hotspots panel -->
+      <aside id="hotspots-panel" class="panel">
+        <h3>Hotspots</h3>
+        <ul id="hotspot-list">
+          <!-- JS will populate clickable hotspot items -->
+        </ul>
+        <div class="map-legend">
+          <strong>Legend:</strong>
+          <ul>
+            <li><span class="legend-dot aqi"></span> Air Quality</li>
+            <li><span class="legend-dot heat"></span> Urban Heat</li>
+            <li><span class="legend-dot flood"></span> Flood Risk</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <section id="quick-insights" class="cards-grid">
+      <article class="card">
+        <h4>Latest AQI</h4>
+        <div id="insight-aqi">—</div>
+      </article>
+      <article class="card">
+        <h4>Urban Heat Index</h4>
+        <div id="insight-heat">—</div>
+      </article>
+      <article class="card">
+        <h4>Flood Risk</h4>
+        <div id="insight-flood">—</div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>Metroscape — NASA Space Apps Challenge: Data Pathways to Healthy Cities</small>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <!-- Chart.js (used by some widgets) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Common utilities & map logic -->
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/map.js"></script>
+  <script>
+    // initialize home page widgets
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.Metroscape && Metroscape.initHome) Metroscape.initHome();
+    });
+  </script>
+</body>
+</html>

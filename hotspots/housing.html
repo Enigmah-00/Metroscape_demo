@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Metroscape — Housing Management</title>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/charts.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="logo"><a href="index.html">Metroscape</a></h1>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="pollution.html">Pollution</a>
+        <a href="disaster.html">Disaster</a>
+        <a href="housing.html" class="active">Housing</a>
+        <a href="waste.html">Waste</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Housing Management</h2>
+    <p>Insights on density, affordability, and sustainable development scenarios.</p>
+
+    <section class="split">
+      <div id="housing-map" style="height:480px;"></div>
+
+      <aside class="panel">
+        <h3>Scenario Builder</h3>
+        <form id="housing-sim-form">
+          <label>Annual population growth (%)<input type="number" id="pop-growth" step="0.1" value="2.0"></label>
+          <label>New housing units per year<input type="number" id="new-units" value="1000"></label>
+          <button type="button" id="run-housing-sim">Simulate</button>
+        </form>
+
+        <h3>Metrics</h3>
+        <div>Housing Density: <span id="metric-density">—</span></div>
+        <div>Affordability Index: <span id="metric-afford">—</span></div>
+        <canvas id="housing-chart" height="200"></canvas>
+      </aside>
+    </section>
+
+    <section>
+      <h3>Policy Suggestions</h3>
+      <ul id="housing-recs">
+        <!-- recommendations get populated by JS -->
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>Metroscape — Housing Management</small>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/housing.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.Metroscape && Metroscape.initHousing) Metroscape.initHousing();
+    });
+  </script>
+</body>
+</html>

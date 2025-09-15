@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Metroscape — Disaster Management</title>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/charts.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="logo"><a href="index.html">Metroscape</a></h1>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="pollution.html">Pollution</a>
+        <a href="disaster.html" class="active">Disaster</a>
+        <a href="housing.html">Housing</a>
+        <a href="waste.html">Waste</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Disaster Management & Risk Planning</h2>
+
+    <section class="split">
+      <div id="disaster-map" style="height:480px;"></div>
+
+      <aside class="panel">
+        <h3>Scenario Builder</h3>
+        <form id="disaster-scenario-form">
+          <label>Sea-level rise (cm)<input type="number" id="sea-level" step="1" value="30"></label>
+          <label>Storm intensity multiplier<input type="number" id="storm-mult" step="0.1" value="1.2"></label>
+          <button type="button" id="run-disaster-sim">Run Scenario</button>
+        </form>
+
+        <h3>Risk Summary</h3>
+        <div id="risk-summary">—</div>
+        <canvas id="disaster-chart" height="200"></canvas>
+      </aside>
+    </section>
+
+    <section id="timeline">
+      <h3>Events Timeline</h3>
+      <div id="events-list">
+        <!-- JS fills in recent disasters / satellite-detected events -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>Metroscape — Disaster Management</small>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/disaster.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.Metroscape && Metroscape.initDisaster) Metroscape.initDisaster();
+    });
+  </script>
+</body>
+</html>

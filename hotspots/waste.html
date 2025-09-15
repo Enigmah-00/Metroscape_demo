@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Metroscape — Waste Management</title>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/charts.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="logo"><a href="index.html">Metroscape</a></h1>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="pollution.html">Pollution</a>
+        <a href="disaster.html">Disaster</a>
+        <a href="housing.html">Housing</a>
+        <a href="waste.html" class="active">Waste</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Waste Management</h2>
+    <p>Model waste streams and the effect of recycling / policy changes.</p>
+
+    <section class="split">
+      <div id="waste-map" style="height:420px;"></div>
+
+      <aside class="panel">
+        <h3>Scenario Builder</h3>
+        <form id="waste-sim-form">
+          <label>Recycling rate (%)<input type="number" id="recycling-rate" min="0" max="100" value="30"></label>
+          <label>Composting adoption (%)<input type="number" id="compost-rate" min="0" max="100" value="10"></label>
+          <button type="button" id="run-waste-sim">Run Simulation</button>
+        </form>
+
+        <h3>Outputs</h3>
+        <div>Estimated landfill reduction: <span id="landfill-reduction">—</span></div>
+        <canvas id="waste-chart" height="200"></canvas>
+      </aside>
+    </section>
+
+    <section>
+      <h3>Actions & Resources</h3>
+      <ul id="waste-actions">
+        <!-- recommended actions from simulation -->
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>Metroscape — Waste Management</small>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/waste.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.Metroscape && Metroscape.initWaste) Metroscape.initWaste();
+    });
+  </script>
+</body>
+</html>
